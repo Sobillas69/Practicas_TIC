@@ -3,7 +3,6 @@ consolas = {}
 juegos = {}
 accesorios = {}
 carrito = {}
-
 while True:
     print(" ")
     print("-----TIENDA DE JUEGOS------")
