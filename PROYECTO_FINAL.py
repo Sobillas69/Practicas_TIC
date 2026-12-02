@@ -3,6 +3,7 @@ consolas = {}
 juegos = {}
 accesorios = {}
 carrito = {}
+
 while True:
     print(" ")
     print("-----TIENDA DE JUEGOS------")
@@ -12,109 +13,100 @@ while True:
     print("3. Ver productos")
     print("4. Pagar")
     print("5. Salir")
-    opcion =input("Elige una opción: ")
+    opcion = input("Elige una opción: ")
     # AGREGAR PRODUCTOS
     if opcion == "1":
         print("1. Consola  2. Juego  3. Accesorio")
-        tipo=input("¿Qué deseas agregar? ")
-
-        if tipo == "1" or tipo == "2" or tipo == "3":
-            nombre = input("Nombre del producto: ")
-            if tipo == "2":
-                consola = input("¿Para qué consola es? ")
-                nombre = nombre + " para " + consola
-
-            if nombre in consolas or nombre in juegos or nombre in accesorios:
+        tipoProducto = input("¿Qué deseas agregar? ")
+        if tipoProducto == "1" or tipoProducto == "2" or tipoProducto == "3":
+            nombreProducto = input("Nombre del producto: ")
+            if tipoProducto == "2":
+                consolaJuego = input("¿Para qué consola es? ")
+                nombreProducto = f"{nombreProducto} para {consolaJuego}"
+            if nombreProducto in consolas or nombreProducto in juegos or nombreProducto in accesorios:
                 print("Este producto ya ha sido agregado")
             else:
-                precio = int(input("Precio: "))
-                cantidad = int(input("Cantidad: "))
-                datos = {"precio": precio, "cantidad": cantidad}
-
-                if tipo == "1":
-                    consolas[nombre] = datos
-                elif tipo == "2":
-                    juegos[nombre] = datos
+                precioProducto = int(input("Precio: "))
+                cantidadProducto = int(input("Cantidad: "))
+                informacionProducto = {
+                    "precio": precioProducto,
+                    "cantidad": cantidadProducto
+                }
+                if tipoProducto == "1":
+                    consolas[nombreProducto] = informacionProducto
+                elif tipoProducto == "2":
+                    juegos[nombreProducto] = informacionProducto
                 else:
-                    accesorios[nombre] = datos
-                print("Producto agregado correctamente")
+                    accesorios[nombreProducto] = informacionProducto
+                print(f"El producto {nombreProducto} fue agregado correctamente")
         else:
             print("Error: opción no válida")
     # COMPRAR PRODUCTOS
     elif opcion == "2":
         print("1. Consola  2. Juego  3. Accesorio")
-        tipo = input("¿Qué deseas comprar? ")
-
-        if tipo == "1" or tipo == "2" or tipo == "3":
-            if tipo == "1":
-                categoria = consolas
-            elif tipo == "2":
-                categoria = juegos
+        tipoProducto = input("¿Qué deseas comprar? ")
+        if tipoProducto == "1" or tipoProducto == "2" or tipoProducto == "3":
+            if tipoProducto == "1":
+                listaProductos = consolas
+            elif tipoProducto == "2":
+                listaProductos = juegos
             else:
-                categoria = accesorios
-
-            nombre = input("Nombre del producto: ")
-            if tipo == "2":
-                consola = input("¿Para qué consola es? ")
-                nombre = nombre + " para " + consola
-
-            if nombre not in categoria:
+                listaProductos = accesorios
+            nombreProducto = input("Nombre del producto: ")
+            if tipoProducto == "2":
+                consolaJuego = input("¿Para qué consola es? ")
+                nombreProducto = f"{nombreProducto} para {consolaJuego}"
+            if nombreProducto not in listaProductos:
                 print("El producto no existe")
-            elif categoria[nombre]["cantidad"] == 0:
+            elif listaProductos[nombreProducto]["cantidad"] == 0:
                 print("Producto agotado")
-            elif nombre in carrito:
+            elif nombreProducto in carrito:
                 print("Este producto ya ha sido agregado al carrito")
             else:
-                cantidad = int(input("¿Cuántas unidades quieres? "))
-                if cantidad <= 0:
+                cantidadComprar = int(input("¿Cuántas unidades quieres? "))
+                if cantidadComprar <= 0:
                     print("La cantidad debe ser mayor a 0")
-                elif cantidad > categoria[nombre]["cantidad"]:
+                elif cantidadComprar > listaProductos[nombreProducto]["cantidad"]:
                     print("No hay suficientes unidades")
                 else:
-                    carrito[nombre] = cantidad
-                    print("Producto agregado al carrito")
+                    carrito[nombreProducto] = cantidadComprar
+                    print(f"El producto {nombreProducto} fue agregado al carrito")
         else:
             print("Error: opción no válida")
     # VER PRODUCTOS
     elif opcion == "3":
         print("---Consolas---")
-        for nombre in consolas:
-            print(nombre, "- Precio: $", consolas[nombre]["precio"])
-
+        for nombreProducto in consolas:
+            print(f"{nombreProducto} - Precio: ${consolas[nombreProducto]['precio']}")
         print("---Juegos---")
-        for nombre in juegos:
-            print(nombre, "- Precio: $", juegos[nombre]["precio"])
-
+        for nombreProducto in juegos:
+            print(f"{nombreProducto} - Precio: ${juegos[nombreProducto]['precio']}")
         print("---Accesorios---")
-        for nombre in accesorios:
-            print(nombre, "- Precio: $", accesorios[nombre]["precio"])
+        for nombreProducto in accesorios:
+            print(f"{nombreProducto} - Precio: ${accesorios[nombreProducto]['precio']}")
     # PAGAR
     elif opcion == "4":
         if len(carrito) == 0:
             print("El carrito está vacío")
         else:
-            total = 0
-            for categoria in [consolas, juegos, accesorios]:
-                for nombre in categoria:
-                    if nombre in carrito:
-                        subtotal = categoria[nombre]["precio"] * carrito[nombre]
-                        print(nombre, "x", carrito[nombre], "= $", subtotal)
-                        total = total + subtotal
-
-            print("Total a pagar: $", total)
-            pago = int(input("¿Con cuánto vas a pagar? "))
-
-            if pago < total:
+            totalPagar = 0
+            for listaProductos in [consolas, juegos, accesorios]:
+                for nombreProducto in listaProductos:
+                    if nombreProducto in carrito:
+                        subtotal = listaProductos[nombreProducto]["precio"] * carrito[nombreProducto]
+                        print(f"{nombreProducto} x {carrito[nombreProducto]} = ${subtotal}")
+                        totalPagar = totalPagar + subtotal
+            print(f"Total a pagar: ${totalPagar}")
+            dineroPago = int(input("¿Con cuánto vas a pagar? "))
+            if dineroPago < totalPagar:
                 print("Cantidad insuficiente")
             else:
-                # Restar las unidades vendidas
-                for categoria in [consolas, juegos, accesorios]:
-                    for nombre in categoria:
-                        if nombre in carrito:
-                            categoria[nombre]["cantidad"] -= carrito[nombre]
-
+                for listaProductos in [consolas, juegos, accesorios]:
+                    for nombreProducto in listaProductos:
+                        if nombreProducto in carrito:
+                            listaProductos[nombreProducto]["cantidad"] -= carrito[nombreProducto]
                 carrito.clear()
-                print("Pago realizado. Tu cambio es: $", pago - total)
+                print(f"Pago realizado. Tu cambio es: ${dineroPago - totalPagar}")
     # SALIR
     elif opcion == "5":
         print("Saliendo del programa...")
